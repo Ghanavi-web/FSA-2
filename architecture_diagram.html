@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proposed System Architecture</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #fff;
+      font-family: 'Times New Roman', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: bold;
+      color: #00008B;
+      text-decoration: underline;
+      margin-bottom: 30px;
+      letter-spacing: 1px;
+    }
+    .flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      width: 620px;
+    }
+    .box {
+      border: 2px dashed #000;
+      width: 100%;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .box-title {
+      font-weight: bold;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+    .inner-boxes {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .inner-box {
+      border: 1.5px solid #000;
+      padding: 6px 10px;
+      font-size: 12px;
+      min-width: 120px;
+      text-align: center;
+      background: #fff;
+    }
+    .arrow {
+      font-size: 26px;
+      line-height: 1;
+      color: #000;
+      margin: 4px 0;
+    }
+    .api-text {
+      font-size: 12px;
+      margin-top: 4px;
+      line-height: 1.8;
+    }
+    .api-label {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>PROPOSED SYSTEM ARCHITECTURE</h1>
+
+  <div class="flow">
+
+    <!-- BOX 1: User -->
+    <div class="box">
+      <div class="box-title">USER (Browser)</div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- BOX 2: Frontend -->
+    <div class="box">
+      <div class="box-title">FRONTEND (React JS)</div>
+      <div class="inner-boxes">
+        <div class="inner-box">Login /<br/>Register Page</div>
+        <div class="inner-box">IndexPage<br/>Component</div>
+        <div class="inner-box">BookingForm<br/>Component</div>
+        <div class="inner-box">AdminPage<br/>(Faculty)</div>
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- BOX 3: Backend -->
+    <div class="box">
+      <div class="box-title">BACKEND (Node.js + Express)</div>
+      <div class="api-label">REST API Endpoints</div>
+      <div class="api-text">
+        POST &nbsp;/api/auth/register &nbsp;&nbsp;&nbsp; POST &nbsp;/api/auth/login <br/>
+        GET &nbsp;&nbsp;/api/events &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; POST &nbsp;/api/bookings
+      </div>
+    </div>
+
+    <div class="arrow">↓</div>
+
+    <!-- BOX 4: Database -->
+    <div class="box">
+      <div class="box-title">DATABASE (MySQL)</div>
+      <div class="inner-boxes">
+        <div class="inner-box">Users<br/>Table</div>
+        <div class="inner-box">Events<br/>Table</div>
+        <div class="inner-box">Bookings<br/>Table</div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
