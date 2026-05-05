@@ -42,9 +42,18 @@ async function initializeDb() {
       date VARCHAR(255) NOT NULL,
       venue VARCHAR(255) NOT NULL,
       price DECIMAL(10,2) NOT NULL,
-      availableTickets INT NOT NULL
+      availableTickets INT NOT NULL,
+      location_url VARCHAR(500) DEFAULT NULL
     );
   `);
+
+  // Add location_url column if it doesn't exist (for existing DBs)
+  try {
+    await pool.query(`ALTER TABLE events ADD COLUMN location_url VARCHAR(500) DEFAULT NULL`);
+    console.log('Added location_url column to events table.');
+  } catch (err) {
+    // Column already exists — ignore
+  }
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS bookings (
@@ -54,24 +63,34 @@ async function initializeDb() {
       ticketsBooked INT NOT NULL,
       totalAmount DECIMAL(10,2) NOT NULL,
       department VARCHAR(255),
+      transactionId VARCHAR(255) DEFAULT NULL,
       FOREIGN KEY (userId) REFERENCES users(id),
       FOREIGN KEY (eventId) REFERENCES events(id)
     );
   `);
 
+  // Add transactionId column if it doesn't exist (for existing DBs)
+  try {
+    await pool.query(`ALTER TABLE bookings ADD COLUMN transactionId VARCHAR(255) DEFAULT NULL`);
+    console.log('Added transactionId column to bookings table.');
+  } catch (err) {
+    // Column already exists — ignore
+  }
+
   // 4. Default Seed Data
   const [rows] = await pool.query('SELECT COUNT(*) as count FROM events');
   if (rows[0].count === 0) {
     await pool.query(`
-      INSERT INTO events (name, department, date, venue, price, availableTickets)
-      VALUES (?, ?, ?, ?, ?, ?)
+      INSERT INTO events (name, department, date, venue, price, availableTickets, location_url)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
     `, [
       'Annual Tech Symposium',
-      'Computer Science',
-      new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+      'Information Technology',
+      new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
       'Main Auditorium',
-      50.00,
-      100
+      500.00,
+      100,
+      'https://maps.google.com/?q=Main+Auditorium'
     ]);
     console.log('Default event seeded in MySQL database.');
   }
